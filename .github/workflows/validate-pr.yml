@@ -17,6 +17,7 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
+          allow-alpha: true
 
       - name: Install dependencies
         run: npm ci
