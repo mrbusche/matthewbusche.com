@@ -1,6 +1,6 @@
 [build]
 publish = "_site"
-command = "npm run build"
+command = "npm run build && cd public/retirement-calculator && npm ci && npm run build -- --outDir ../../_site/retirement-calculator --emptyOutDir"
 
 [[redirects]]
 from = "/random"
