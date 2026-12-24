@@ -18,15 +18,15 @@
   },
   "type": "module",
   "scripts": {
-    "build": "npx @11ty/eleventy",
-    "build-nocolor": "cross-env NODE_DISABLE_COLORS=1 npx @11ty/eleventy",
-    "build-ghpages": "npx @11ty/eleventy --pathprefix=/eleventy-base-blog/",
+    "build": "node eleventy-cli.cjs",
+    "build-nocolor": "cross-env NODE_DISABLE_COLORS=1 node eleventy-cli.cjs",
+    "build-ghpages": "node eleventy-cli.cjs --pathprefix=/eleventy-base-blog/",
     "fmt": "oxfmt",
-    "start": "npx @11ty/eleventy --serve --quiet",
-    "start-ghpages": "npx @11ty/eleventy --pathprefix=/eleventy-base-blog/ --serve --quiet",
-    "debug": "cross-env DEBUG=Eleventy* npx @11ty/eleventy",
-    "debugstart": "cross-env DEBUG=Eleventy* npx @11ty/eleventy --serve --quiet",
-    "benchmark": "cross-env DEBUG=Eleventy:Benchmark* npx @11ty/eleventy"
+    "start": "node eleventy-cli.cjs --serve --quiet",
+    "start-ghpages": "node eleventy-cli.cjs --pathprefix=/eleventy-base-blog/ --serve --quiet",
+    "debug": "cross-env DEBUG=Eleventy* node eleventy-cli.cjs",
+    "debugstart": "cross-env DEBUG=Eleventy* node eleventy-cli.cjs --serve --quiet",
+    "benchmark": "cross-env DEBUG=Eleventy:Benchmark* node eleventy-cli.cjs"
   },
   "dependencies": {
     "@zachleat/heading-anchors": "1.1.0"
@@ -47,7 +47,7 @@
     "zod-validation-error": "5.0.1"
   },
   "engines": {
-    "node": ">=26"
+    "node": "27.0.0-alpha.0.5.0"
   },
   "allowScripts": {
     "sharp": false
